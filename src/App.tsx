@@ -1,16 +1,21 @@
+
 import './App.css';
 import PokemonCard from './components/PokemonCard';
+import pokemonList from './components/PokemonList';
 
 function App() {
+  // Changez l'index pour tester :
+  // [0] = Bulbizarre avec image
+  // [1] = Salamèche avec ???
+  const pokemon = pokemonList[0];
+  
   return (
-    <div className="app">
-      <h1>Pokémon Cards</h1>
-
-      {/* Une seule carte Pokémon */}
+    <div className="App">
+      <h1>Pokédex</h1>
       <PokemonCard
-        name="Bulbasaur"
-        imageUrl="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/1.png"
-        description="Pokémon de type Plante/Poison"
+        name={pokemon.name}
+        imageUrl={pokemon.imageUrl}
+        description={pokemon.description}
       />
     </div>
   );
