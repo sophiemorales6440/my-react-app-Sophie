@@ -1,17 +1,16 @@
-import type { Pokemon } from "./PokemonList";
-
-const PokemonCard: React.FC<Pokemon> = ({ name, imageUrl, description }) => {
+const PokemonCard = ({ pokemon }) => {
   return (
     <figure className="pokemon-card">
-      {imageUrl ? (
-        <img src={imageUrl} alt={name} />
+      {pokemon.imageUrl ? (
+        <img src={pokemon.imageUrl} alt={pokemon.name} />
       ) : (
         <p>???</p>
       )}
       
       <figcaption>
-        <h3>{name}</h3>
-        {description && <p>{description}</p>}
+        <h3>{pokemon.name}</h3>
+        {pokemon.type && <p className="pokemon-type">Type: {pokemon.type}</p>}
+        {pokemon.description && <p>{pokemon.description}</p>}
       </figcaption>
     </figure>
   );
