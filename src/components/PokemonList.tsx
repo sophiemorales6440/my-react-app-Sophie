@@ -1,20 +1,22 @@
-export interface Pokemon {
-  name: string;
-  imageUrl: string;
-  description?: string;
-}
+import type { Pokemon } from "../types/pokemon";
 
 
 const PokemonList: Pokemon[] = [
   {
     name: "bulbasaur",
-    imageUrl:
+    imgSrc:
       "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/1.png",
+    type: {
+      name: "Plante",
+    },
   },
   {
     name: "mew",
-    imageUrl:""
-  }     
+    imgSrc: "",
+    type: {
+      name: "Psy",
+    },
+  },
 ];
 
 export default PokemonList;

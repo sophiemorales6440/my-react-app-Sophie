@@ -1,19 +1,35 @@
-const PokemonCard = ({ pokemon }) => {
+import type { Pokemon } from "../types/pokemon";
+
+interface PokemonCardProps {
+  pokemon: Pokemon;
+}
+
+const PokemonCard = ({ pokemon }: PokemonCardProps) => {
   return (
     <figure className="pokemon-card">
-      {pokemon.imageUrl ? (
-        <img src={pokemon.imageUrl} alt={pokemon.name} />
+      {pokemon.imgSrc ? (
+        <img src={pokemon.imgSrc} alt={pokemon.name} />
       ) : (
         <p>???</p>
       )}
-      
+
       <figcaption>
         <h3>{pokemon.name}</h3>
-        {pokemon.type && <p className="pokemon-type">Type: {pokemon.type}</p>}
-        {pokemon.description && <p>{pokemon.description}</p>}
+
+        <p className="pokemon-type">
+          Type: {pokemon.type.name}
+        </p>
+
+        {pokemon.type.imgSrc && (
+          <img
+            src={pokemon.type.imgSrc}
+            alt={pokemon.type.name}
+          />
+        )}
       </figcaption>
     </figure>
   );
 };
 
 export default PokemonCard;
+
