@@ -1,23 +1,17 @@
 import { useState } from "react";
 import "./App.css";
-
-import PokemonCard from "./components/PokemonCard";
-import pokemonList from './components/PokemonList';
-
-
+import PokemonCard from "./PokemonCard";
+import PokemonList from "./components/PokemonList";
 
 function App() {
   const [pokemonName, setPokemonName] = useState("bulbasaur");
-
-  const selectedPokemon = pokemonList.find((pokemon) => pokemon.name === pokemonName);
-
+  const selectedPokemon = PokemonList.find((pokemon) => pokemon.name === pokemonName);
   
-
   return (
     <div className="App">
-      <h1>Pokédex</h1>
+      <h1>Pokedex</h1>
       <nav>
-        {pokemonList.map((pokemon) => (
+        {PokemonList.map((pokemon) => (
           <button
             key={pokemon.name}
             onClick={() => setPokemonName(pokemon.name)}
