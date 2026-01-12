@@ -12,11 +12,14 @@ const PokemonList: Pokemon[] = [
   },
   {
     name: "mew",
-    imgSrc: "",
+    imgSrc: "src/assets/Mew-Pokemon-Free-PNG-Clip-Art.png",
     type: {
       name: "Psy",
     },
   },
+ 
+    
+   
 ];
 
 export default PokemonList;
