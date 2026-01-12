@@ -3,6 +3,7 @@ import "./App.css";
 import PokemonCard from "./PokemonCard";
 import PokemonList from "./components/PokemonList";
 
+
 function App() {
   const [pokemonName, setPokemonName] = useState("bulbasaur");
   const selectedPokemon = PokemonList.find((pokemon) => pokemon.name === pokemonName);
@@ -11,12 +12,13 @@ function App() {
     <div className="App">
       <h1>Pokedex</h1>
       <nav>
-        {PokemonList.map((pokemon) => (
+       {PokemonList.map((onePokemonFromTheList) => (
           <button
-            key={pokemon.name}
-            onClick={() => setPokemonName(pokemon.name)}
+            key={onePokemonFromTheList.name}
+            type="button"
+            onClick={() => setPokemonName(onePokemonFromTheList.name)}
           >
-            {pokemon.name}
+            {onePokemonFromTheList.name}
           </button>
         ))}
       </nav>
