@@ -1,5 +1,5 @@
 // src/PokemonCard.tsx
-import type { Pokemon } from "./types/pokemon";
+import type { Pokemon } from "../data/pokemon";
 import styles from "./PokemonCard.module.css";
 
 type Props = { pokemon: Pokemon };
@@ -14,7 +14,7 @@ function PokemonCard({ pokemon }: Props) {
       />
       <figcaption>{pokemon.name}</figcaption>
       {pokemon.description && <p className={styles.description}>{pokemon.description}</p>}
-      <small className={styles.type}>{pokemon.type?.name}</small>
+      <small className={styles.type}>{pokemon.type.name}</small>
     </figure>
   );
 }

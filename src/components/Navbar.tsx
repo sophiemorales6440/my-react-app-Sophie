@@ -9,13 +9,21 @@ interface NavBarProps {
 }
 
 function NavBar({ setPokemonName, pokemonList }: NavBarProps) {
+  const handlePokemonClick = (pokemonName: string) => {
+    setPokemonName(pokemonName);
+    
+    if (pokemonName === "pikachu") {
+      alert("pika pikachu !!!");
+    }
+  };
+
   return (
     <nav>
        {pokemonList.map((onePokemonFromTheList) => (
           <button
             key={onePokemonFromTheList.name}
             type="button"
-            onClick={() => setPokemonName(onePokemonFromTheList.name)}
+            onClick={() => handlePokemonClick(onePokemonFromTheList.name)}
           >
             {onePokemonFromTheList.name}
           </button>

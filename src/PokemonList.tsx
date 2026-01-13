@@ -1,4 +1,4 @@
-import type { Pokemon } from "../types/pokemon";
+import type { Pokemon } from "./types/pokemon";
 
 
 const PokemonList: Pokemon[] = [
@@ -29,6 +29,12 @@ const PokemonList: Pokemon[] = [
     imgSrc:
       "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/7.png",
     type: { name: "Eau" },
+  },
+  {
+    name: "pikachu",
+    imgSrc:
+      "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png",
+    type: { name: "Électrik" },
   },
 ];
 export default PokemonList;
